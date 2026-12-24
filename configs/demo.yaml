@@ -1,0 +1,22 @@
+# Software check on generated cartoon images. NOT a scientific result.
+name: demo
+synthetic: true
+data_dir: data/demo
+output_dir: results/demo
+seed: 2026
+development_centers: [0, 3, 4]
+external_centers: [1, 2]
+patches_per_center: 480
+models: [handcrafted]
+primary_model: handcrafted
+pretrained: false
+batch_size: 128
+workers: 0
+n_boot: 300
+update_sizes: [1, 2, 3, 5]
+update_repeats: 40
+acceptance:
+  auc: [0.85, 1.0]
+  cal_slope: [0.8, 1.25]
+  oe_ratio: [0.8, 1.25]
+target_prevalence: 0.10

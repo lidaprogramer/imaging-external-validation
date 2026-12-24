@@ -1,0 +1,31 @@
+# Real study. Fix everything here BEFORE looking at the external hospitals.
+name: camelyon17
+synthetic: false
+data_dir: data/camelyon17
+output_dir: results/camelyon17
+seed: 2026
+
+# WILDS numbering (0-4). Hospitals 1 and 2 are the held-out hospitals of WILDS.
+development_centers: [0, 3, 4]
+external_centers: [1, 2]
+patches_per_center: 8000        # simple random sample within each hospital
+
+models: [handcrafted, resnet50] # simple baseline first
+primary_model: resnet50
+pretrained: true
+batch_size: 512
+workers: 2
+
+n_boot: 1000
+update_sizes: [1, 2, 3, 5]      # local patients used to recalibrate
+update_repeats: 100
+
+# Illustrative criteria. In a real study, clinicians and the intended use set them.
+acceptance:
+  auc: [0.85, 1.0]
+  cal_slope: [0.8, 1.25]
+  oe_ratio: [0.8, 1.25]
+
+# WILDS is balanced to about 50% tumour. This scenario asks what happens at a
+# lower prevalence. 0.10 is an assumption, not an estimate for any hospital.
+target_prevalence: 0.10
