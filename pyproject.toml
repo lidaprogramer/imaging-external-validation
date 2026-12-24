@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extval"
+version = "0.1.0"
+description = "External validation and calibration of imaging classifiers across hospitals"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Lida Alinezhad" }]
+dependencies = [
+  "numpy>=1.26", "pandas>=2.1", "scikit-learn>=1.4", "matplotlib>=3.8",
+  "pillow>=10", "pyyaml>=6", "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+deep = ["torch>=2.2", "torchvision>=0.17"]
+dev = ["pytest>=8", "ruff>=0.5", "statsmodels>=0.14", "pmvalsampsize>=0.2"]
+
+[project.scripts]
+extval = "extval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
